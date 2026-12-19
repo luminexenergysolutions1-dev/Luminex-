@@ -44,7 +44,7 @@ export async function fetchSiteData(): Promise<SiteData> {
     homepage: { ...defaultSiteData.homepage, ...(map.homepage_content as object) },
     about: { ...defaultSiteData.about, ...(map.about as object) },
     contact: { ...defaultSiteData.contact, ...(map.contact_information as object) },
-    social: { ...defaultSiteData.social, ...(map.social_links as object) },
+    social: { ...defaultSiteData.social, ...(map.social_links as object), custom_links: ((map.social_links as { custom_links?: SiteData["social"]["custom_links"] } | undefined)?.custom_links ?? defaultSiteData.social.custom_links) },
     seo: { ...defaultSiteData.seo, ...(map.seo_settings as object) },
     branding: { ...defaultSiteData.branding, ...(map.branding_settings as object) },
     sections: { ...defaultSiteData.sections, ...(map.section_visibility as object) },
