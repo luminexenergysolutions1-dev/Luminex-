@@ -147,7 +147,12 @@ export interface QuoteRequest {
   created_at: string;
 }
 
+export interface BrandSettings {
+  logo_url: string;
+}
+
 export interface SiteData {
+  branding: BrandSettings;
   homepage: Homepage;
   about: AboutContent;
   services: Service[];
