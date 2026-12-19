@@ -169,6 +169,9 @@ export function SocialAdmin() {
   const { data, refresh } = useSite();
   const f = useSettingForm(data.social, (v) => saveSetting("social_links", v), refresh);
   const { form, set } = f;
+  const addCustom = () => f.setForm((v) => ({ ...v, custom_links: [...v.custom_links, { id: crypto.randomUUID(), name: "", url: "" }] }));
+  const updateCustom = (id: string, key: "name" | "url", value: string) => f.setForm((v) => ({ ...v, custom_links: v.custom_links.map((item) => item.id === id ? { ...item, [key]: value } : item) }));
+  const removeCustom = (id: string) => f.setForm((v) => ({ ...v, custom_links: v.custom_links.filter((item) => item.id !== id) }));
   return (
     <>
       <AdminPageTitle title="Social Media" intro="Set display names and the real profile URLs. Icons without a URL are shown but not linked." />
@@ -184,6 +187,17 @@ export function SocialAdmin() {
           <TextInput label="X URL" value={form.x_url} onChange={set("x_url")} placeholder="https://x.com/..." />
           <TextInput label="TikTok handle" value={form.tiktok_label} onChange={set("tiktok_label")} />
           <TextInput label="TikTok URL" value={form.tiktok_url} onChange={set("tiktok_url")} placeholder="https://tiktok.com/@..." />
+        </div>
+      </Card>
+      <Card title="Additional social media platforms" actions={<button type="button" onClick={addCustom} className="rounded-lg bg-charcoal px-3 py-2 text-sm font-semibold text-white">+ Add platform</button>}>
+        <p className="mb-4 text-sm text-charcoal/60">Add as many extra social profiles as you need. Each one appears with the other social links on the public website.</p>
+        <div className="space-y-3">
+          {form.custom_links.map((item) => <div key={item.id} className="grid gap-3 rounded-xl border border-charcoal/10 p-3 sm:grid-cols-[1fr_2fr_auto]">
+            <TextInput label="Platform name" value={item.name} onChange={(v) => updateCustom(item.id, "name", v)} placeholder="e.g. LinkedIn" />
+            <TextInput label="Profile URL" value={item.url} onChange={(v) => updateCustom(item.id, "url", v)} placeholder="https://..." />
+            <button type="button" onClick={() => removeCustom(item.id)} className="self-end rounded-lg px-3 py-3 text-sm font-semibold text-red-600 hover:bg-red-50">Remove</button>
+          </div>)}
+          {form.custom_links.length === 0 && <p className="text-sm text-charcoal/50">No additional platforms added yet.</p>}
         </div>
       </Card>
       <SaveBar {...f} />
@@ -211,6 +225,27 @@ export function SeoAdmin() {
       <SaveBar {...f} />
     </>
   );
+}
+
+
+/* ---------------- Section visibility ---------------- */
+export function SectionsAdmin() {
+  const { data, refresh } = useSite();
+  const f = useSettingForm(data.sections, (v) => saveSetting("section_visibility", v), refresh);
+  const labels: [keyof typeof data.sections, string, string][] = [
+    ["hero", "Hero banner", "Main homepage introduction and call-to-action."],
+    ["trust_strip", "Trust strip", "Highlights directly below the hero."],
+    ["about", "About section", "Homepage company introduction."],
+    ["services", "Services section", "Featured services and solution finder."],
+    ["energy_story", "Luminex idea section", "Energy story and flow visual."],
+    ["advantages", "Why choose Luminex", "Company advantages."],
+    ["process", "How it works", "Process steps."],
+    ["projects", "Projects section", "Recent project showcase."],
+    ["energy_cta", "Energy assessment banner", "Promotional call-to-action banner."],
+    ["quote", "Request a quote section", "Homepage quote form."],
+    ["contact", "Contact and WhatsApp channel section", "Homepage contact information and channel banner."],
+  ];
+  return <><AdminPageTitle title="Website Sections" intro="Switch homepage sections on or off without deleting their content. Your settings can be changed at any time." /><Card title="Homepage section visibility"><div className="divide-y divide-charcoal/8">{labels.map(([key, title, description]) => <label key={key} className="flex cursor-pointer items-center justify-between gap-4 py-4"><span><span className="block text-sm font-semibold">{title}</span><span className="mt-1 block text-xs text-charcoal/55">{description}</span></span><input type="checkbox" checked={f.form[key]} onChange={(e) => f.set(key)(e.target.checked)} className="h-5 w-5 shrink-0 accent-[#0D6B48]" /></label>)}</div></Card><SaveBar {...f} /></>;
 }
 
 /* ---------------- Admin settings ---------------- */
