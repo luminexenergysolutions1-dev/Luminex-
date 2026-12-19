@@ -216,6 +216,8 @@ export function SeoAdmin() {
 /* ---------------- Admin settings ---------------- */
 export function AdminSettings() {
   const { session } = useAdminAuth();
+  const { data, refresh } = useSite();
+  const brand = useSettingForm(data.branding, (v) => saveSetting("branding_settings", v), refresh);
   const [pw, setPw] = useState("");
   const [pw2, setPw2] = useState("");
   const [msg, setMsg] = useState("");
@@ -240,6 +242,11 @@ export function AdminSettings() {
     <>
       <AdminPageTitle title="Admin Settings" />
       <div className="space-y-6">
+        <Card title="Website logo">
+          <p className="mb-3 text-sm text-charcoal/60">Upload a replacement logo. It will appear automatically in the website header, footer and admin portal.</p>
+          <ImageInput label="Company logo" value={brand.form.logo_url} onChange={brand.set("logo_url")} />
+          <div className="mt-4"><SaveBar {...brand} /></div>
+        </Card>
         <Card title="Your account">
           <p className="text-sm">Signed in as <strong>{session?.user.email}</strong></p>
           <form onSubmit={change} className="grid gap-4 sm:grid-cols-2 max-w-xl">
