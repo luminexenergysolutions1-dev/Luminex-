@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { useSite } from "@/context/SiteContext";
-import { fetchQuotes, saveSetting } from "@/lib/api";
+import { fetchQuotes, saveSetting, uploadMedia } from "@/lib/api";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { useAdminAuth } from "../AdminAuth";
 import { AdminPageTitle } from "../AdminLayout";
@@ -218,6 +218,25 @@ export function AdminSettings() {
   const { session } = useAdminAuth();
   const { data, refresh } = useSite();
   const brand = useSettingForm(data.branding, (v) => saveSetting("branding_settings", v), refresh);
+  const [logoUploading, setLogoUploading] = useState(false);
+  const [logoError, setLogoError] = useState("");
+  const uploadLogo = async (file?: File) => {
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp", "image/svg+xml"].includes(file.type)) {
+      setLogoError("Please choose a JPG, PNG, WebP or SVG image.");
+      return;
+    }
+    setLogoUploading(true);
+    setLogoError("");
+    try {
+      const uploaded = await uploadMedia(file);
+      brand.set("logo_url")(uploaded.url);
+    } catch (error) {
+      setLogoError((error as Error).message || "Logo upload failed.");
+    } finally {
+      setLogoUploading(false);
+    }
+  };
   const [pw, setPw] = useState("");
   const [pw2, setPw2] = useState("");
   const [msg, setMsg] = useState("");
@@ -244,7 +263,15 @@ export function AdminSettings() {
       <div className="space-y-6">
         <Card title="Website logo">
           <p className="mb-3 text-sm text-charcoal/60">Upload a replacement logo. It will appear automatically in the website header, footer and admin portal.</p>
-          <ImageInput label="Company logo" value={brand.form.logo_url} onChange={brand.set("logo_url")} />
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            {brand.form.logo_url && <img src={brand.form.logo_url} alt="Current Luminex logo" className="h-20 max-w-48 rounded-lg border border-charcoal/10 bg-white p-2 object-contain" />}
+            <label className="inline-flex min-h-[44px] w-fit cursor-pointer items-center rounded-lg bg-soft px-4 text-sm font-semibold hover:bg-ice">
+              {logoUploading ? "Uploading logo…" : "Upload new logo"}
+              <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" className="sr-only" disabled={logoUploading} onChange={(event) => { uploadLogo(event.target.files?.[0]); event.currentTarget.value = ""; }} />
+            </label>
+          </div>
+          <p className="mt-2 text-xs text-charcoal/50">Accepted formats: JPG, PNG, WebP and SVG. Upload first, then save to publish the new logo.</p>
+          {logoError && <p className="mt-2 text-sm text-red-600" role="alert">{logoError}</p>}
           <div className="mt-4"><SaveBar {...brand} /></div>
         </Card>
         <Card title="Your account">
