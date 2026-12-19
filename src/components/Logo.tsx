@@ -1,4 +1,5 @@
 import { cn } from "@/utils/cn";
+import { useSite } from "@/context/SiteContext";
 
 const NAVY = "#05204F";
 const GREEN = "#02592A";
@@ -61,7 +62,11 @@ export function LogoMark({ className }: { className?: string }) {
  * so the navy lettering from the brand logo stays legible.
  */
 export function Logo({ light = false, className }: { light?: boolean; className?: string }) {
-  const lockup = (
+  const { data } = useSite();
+  const uploadedLogo = data.branding.logo_url;
+  const lockup = uploadedLogo ? (
+    <img src={uploadedLogo} alt="Luminex Energy Solutions" className="h-11 max-w-[210px] w-auto object-contain" />
+  ) : (
     <span className="inline-flex items-center gap-2">
       <LogoMark className="h-11 w-auto shrink-0" />
       <span className="leading-none">
