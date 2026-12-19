@@ -458,6 +458,7 @@ export const defaultSiteData: SiteData = {
     tiktok_label: "@luminexenergysolu",
     tiktok_url: "https://www.tiktok.com/@luminexenergysolu",
   },
+  branding: { logo_url: "" },
   seo: {
     title: "Luminex Energy Solutions | Smart Power. Cool Comfort. Brighter Futures.",
     description:
