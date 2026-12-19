@@ -18,7 +18,9 @@ export function Footer() {
       <div className="mx-auto w-full max-w-7xl 2xl:max-w-[1440px] px-5 sm:px-8 pt-14 pb-8 lg:pt-16">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Logo light />
+            <Link to="/admin" aria-label="Open administration portal" title="Open administration portal" className="inline-flex rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-solar focus-visible:ring-offset-4 focus-visible:ring-offset-charcoal">
+              <Logo light />
+            </Link>
             <p className="mt-5 text-lg font-semibold text-white/90 max-w-xs leading-snug">
               Smart Power. Cool Comfort. Brighter Futures.
             </p>
@@ -104,11 +106,6 @@ export function Footer() {
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-center text-xs text-white/45 sm:flex-row sm:text-left">
           <p>© 2026 {contact.company_name}. All Rights Reserved.</p>
           <p>Service areas: {contact.service_areas.join(" · ")}</p>
-        </div>
-        <div className="mt-4 text-center">
-          <Link to="/admin" className="inline-flex min-h-[44px] items-center px-3 text-[11px] text-white/25 transition-colors hover:text-white/50">
-            Admin Portal
-          </Link>
         </div>
       </div>
     </footer>
