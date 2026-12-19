@@ -61,7 +61,10 @@ export interface ContactInfo {
   business_hours: string;
 }
 
+export interface CustomSocialLink { id: string; name: string; url: string; }
+
 export interface SocialLinks {
+  custom_links: CustomSocialLink[];
   facebook_label: string;
   facebook_url: string;
   whatsapp_label: string;
@@ -147,12 +150,15 @@ export interface QuoteRequest {
   created_at: string;
 }
 
+export interface SectionVisibility { hero: boolean; trust_strip: boolean; about: boolean; services: boolean; energy_story: boolean; advantages: boolean; process: boolean; projects: boolean; energy_cta: boolean; quote: boolean; contact: boolean; }
+
 export interface BrandSettings {
   logo_url: string;
 }
 
 export interface SiteData {
   branding: BrandSettings;
+  sections: SectionVisibility;
   homepage: Homepage;
   about: AboutContent;
   services: Service[];
