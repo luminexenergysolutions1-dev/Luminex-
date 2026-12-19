@@ -17,7 +17,7 @@ export type SettingKey =
   | "about"
   | "contact_information"
   | "social_links"
-  | "seo_settings";
+  | "seo_settings" | "branding_settings";
 
 const MEDIA_BUCKET = "media";
 
@@ -46,6 +46,7 @@ export async function fetchSiteData(): Promise<SiteData> {
     contact: { ...defaultSiteData.contact, ...(map.contact_information as object) },
     social: { ...defaultSiteData.social, ...(map.social_links as object) },
     seo: { ...defaultSiteData.seo, ...(map.seo_settings as object) },
+    branding: { ...defaultSiteData.branding, ...(map.branding_settings as object) },
     services:
       services.data && services.data.length > 0
         ? (services.data as Service[])
