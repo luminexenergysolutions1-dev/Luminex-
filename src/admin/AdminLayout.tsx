@@ -16,6 +16,7 @@ const nav = [
   ["/admin/faqs", "FAQs"],
   ["/admin/contact", "Contact Information"],
   ["/admin/social", "Social Media"],
+  ["/admin/sections", "Website Sections"],
   ["/admin/homepage", "Homepage"],
   ["/admin/seo", "SEO Settings"],
   ["/admin/media", "Media Library"],
