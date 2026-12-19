@@ -36,7 +36,8 @@ export default function Home() {
   return (
     <>
       {/* ---------------- HERO ---------------- */}
-      <section className="relative min-h-[100svh] flex items-end lg:items-center overflow-hidden bg-charcoal">
+            {data.sections.hero && (
+<section className="relative min-h-[100svh] flex items-end lg:items-center overflow-hidden bg-charcoal">
         <MediaFrame
           url={h.hero_image}
           alt=""
@@ -89,9 +90,11 @@ export default function Home() {
           </div>
         </Container>
       </section>
+      )}
 
       {/* ---------------- TRUST STRIP ---------------- */}
-      <section className="bg-white border-b border-charcoal/5">
+            {data.sections.trust_strip && (
+<section className="bg-white border-b border-charcoal/5">
         <Container>
           <ul className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-charcoal/8">
             {h.trust_items.map((t, i) => {
@@ -108,9 +111,11 @@ export default function Home() {
           </ul>
         </Container>
       </section>
+      )}
 
       {/* ---------------- ABOUT ---------------- */}
-      <section className="py-20 lg:py-28 bg-white">
+            {data.sections.about && (
+<section className="py-20 lg:py-28 bg-white">
         <Container>
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
             <Reveal className="relative mb-6 lg:mb-0">
@@ -135,9 +140,11 @@ export default function Home() {
           </div>
         </Container>
       </section>
+      )}
 
       {/* ---------------- SERVICES ---------------- */}
-      <section className="py-20 lg:py-28 bg-soft" id="services">
+            {data.sections.services && (
+<section className="py-20 lg:py-28 bg-soft" id="services">
         <Container>
           <Reveal className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <SectionHeading eyebrow="Our Services" title={h.services_title} intro={h.services_intro} />
@@ -169,9 +176,11 @@ export default function Home() {
           </Reveal>
         </Container>
       </section>
+      )}
 
       {/* ---------------- ENERGY STORY ---------------- */}
-      <section className="relative py-20 lg:py-28 bg-charcoal overflow-hidden">
+            {data.sections.energy_story && (
+<section className="relative py-20 lg:py-28 bg-charcoal overflow-hidden">
         <div className="pointer-events-none absolute -top-32 left-1/4 h-[400px] w-[400px] rounded-full bg-solar/15 blur-[120px] animate-glow" aria-hidden />
         <div className="pointer-events-none absolute -bottom-32 right-1/4 h-[400px] w-[400px] rounded-full bg-energy/20 blur-[120px] animate-drift" aria-hidden />
         <Container className="relative">
@@ -189,9 +198,11 @@ export default function Home() {
           </Reveal>
         </Container>
       </section>
+      )}
 
       {/* ---------------- ADVANTAGE ---------------- */}
-      <section className="py-20 lg:py-28 bg-white">
+            {data.sections.advantages && (
+<section className="py-20 lg:py-28 bg-white">
         <Container>
           <Reveal>
             <SectionHeading eyebrow="The Luminex Advantage" title={h.advantages_title} align="center" />
@@ -214,9 +225,11 @@ export default function Home() {
           </ul>
         </Container>
       </section>
+      )}
 
       {/* ---------------- PROCESS ---------------- */}
-      <section className="py-20 lg:py-28 bg-ice/60">
+            {data.sections.process && (
+<section className="py-20 lg:py-28 bg-ice/60">
         <Container>
           <Reveal>
             <SectionHeading eyebrow="Simple Process" title={h.process_title} intro="Getting started with Luminex is straightforward — four steps from first call to ongoing support." />
@@ -238,9 +251,11 @@ export default function Home() {
           </ol>
         </Container>
       </section>
+      )}
 
       {/* ---------------- PROJECTS ---------------- */}
-      <section className="py-20 lg:py-28 bg-white">
+            {data.sections.projects && (
+<section className="py-20 lg:py-28 bg-white">
         <Container>
           <Reveal className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <SectionHeading eyebrow="Projects" title={h.projects_title} intro={h.projects_intro} />
@@ -255,9 +270,11 @@ export default function Home() {
           </div>
         </Container>
       </section>
+      )}
 
       {/* ---------------- ENERGY CTA ---------------- */}
-      <section className="py-6">
+            {data.sections.energy_cta && (
+<section className="py-6">
         <Container>
           <Reveal className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-energy to-energy-dark px-6 py-12 sm:px-12 lg:px-16 lg:py-16 text-white">
             <LeafIcon className="pointer-events-none absolute -right-10 -bottom-10 h-64 w-64 text-white/10" aria-hidden />
@@ -274,9 +291,11 @@ export default function Home() {
           </Reveal>
         </Container>
       </section>
+      )}
 
       {/* ---------------- QUOTE ---------------- */}
-      <section className="py-20 lg:py-28 bg-soft" id="quote">
+            {data.sections.quote && (
+<section className="py-20 lg:py-28 bg-soft" id="quote">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16">
             <Reveal>
@@ -296,9 +315,11 @@ export default function Home() {
           </div>
         </Container>
       </section>
+      )}
 
       {/* ---------------- CONTACT ---------------- */}
-      <section className="py-20 lg:py-28 bg-white">
+            {data.sections.contact && (
+<section className="py-20 lg:py-28 bg-white">
         <Container>
           <Reveal className="mb-16 lg:mb-24">
             <ChannelBanner />
@@ -306,6 +327,7 @@ export default function Home() {
           <ContactBlock />
         </Container>
       </section>
+      )}
     </>
   );
 }
