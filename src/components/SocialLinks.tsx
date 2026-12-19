@@ -49,6 +49,12 @@ export function SocialLinks({ className, dark = false, showLabels = false }: { c
             </li>
           );
         })}
+        {s.custom_links.map((item) => (
+          <li key={item.id}><a href={item.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 py-1 hover:opacity-80">
+            <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-lg text-xs font-bold", dark ? "bg-soft text-charcoal" : "bg-white/10 text-white")}>{item.name.slice(0, 2).toUpperCase()}</span>
+            <span className={cn("text-sm font-semibold", dark ? "text-charcoal" : "text-white")}>{item.name}</span>
+          </a></li>
+        ))}
       </ul>
     );
   }
@@ -78,6 +84,9 @@ export function SocialLinks({ className, dark = false, showLabels = false }: { c
           </li>
         );
       })}
+      {s.custom_links.map((item) => (
+        <li key={item.id}><a href={item.url} target="_blank" rel="noopener noreferrer" className={cn("grid h-11 w-11 place-items-center rounded-xl text-[10px] font-bold transition-all hover:-translate-y-0.5", dark ? "bg-soft text-charcoal hover:bg-ice hover:text-energy" : "bg-white/10 text-white hover:bg-solar hover:text-charcoal")} aria-label={item.name} title={item.name}>{item.name.slice(0, 2).toUpperCase()}</a></li>
+      ))}
     </ul>
   );
 }
