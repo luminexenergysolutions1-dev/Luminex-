@@ -447,6 +447,7 @@ export const defaultSiteData: SiteData = {
     business_hours: "Monday – Friday",
   },
   social: {
+    custom_links: [],
     facebook_label: "Luminex Energy Solutions",
     facebook_url: "https://www.facebook.com/share/1Eqtk5ZCJ4/",
     whatsapp_label: "Luminex Energy Solutions",
@@ -459,6 +460,7 @@ export const defaultSiteData: SiteData = {
     tiktok_url: "https://www.tiktok.com/@luminexenergysolu",
   },
   branding: { logo_url: "" },
+  sections: { hero: true, trust_strip: true, about: true, services: true, energy_story: true, advantages: true, process: true, projects: true, energy_cta: true, quote: true, contact: true },
   seo: {
     title: "Luminex Energy Solutions | Smart Power. Cool Comfort. Brighter Futures.",
     description:
